@@ -22,7 +22,7 @@ public class SignalDetectorItem extends Item {
 
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
-        if (!world.isClient) {
+        if (!world.isClient()) {
             List<WatcherEntity> entities = world.getEntitiesByClass(
                 WatcherEntity.class,
                 new Box(user.getBlockPos()).expand(80.0),
