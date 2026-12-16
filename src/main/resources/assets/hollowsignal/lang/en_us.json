@@ -1,0 +1,10 @@
+{
+  "entity.hollowsignal.watcher": "The Watcher",
+  "item.hollowsignal.signal_detector": "Anomalous Signal Detector",
+  "item.hollowsignal.corrupted_tape": "Corrupted VHS Tape #04",
+  "item.hollowsignal.watcher_spawn_egg": "The Watcher Spawn Egg",
+  "subtitles.hollowsignal.static_whisper": "Unintelligible radio whispers",
+  "subtitles.hollowsignal.heartbeat_riser": "Pounding heartbeat",
+  "subtitles.hollowsignal.jumpscare_stinger": "Deafening static shriek",
+  "subtitles.hollowsignal.radio_transmission": "Signal detector clicks"
+}

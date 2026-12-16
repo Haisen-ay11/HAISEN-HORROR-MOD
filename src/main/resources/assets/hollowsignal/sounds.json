@@ -1,0 +1,26 @@
+{
+  "static_whisper": {
+    "subtitle": "subtitles.hollowsignal.static_whisper",
+    "sounds": [
+      "minecraft:ambient/cave/cave14"
+    ]
+  },
+  "heartbeat_riser": {
+    "subtitle": "subtitles.hollowsignal.heartbeat_riser",
+    "sounds": [
+      "minecraft:entity/warden/heartbeat"
+    ]
+  },
+  "jumpscare_stinger": {
+    "subtitle": "subtitles.hollowsignal.jumpscare_stinger",
+    "sounds": [
+      "minecraft:entity/warden/sonic_boom"
+    ]
+  },
+  "radio_transmission": {
+    "subtitle": "subtitles.hollowsignal.radio_transmission",
+    "sounds": [
+      "minecraft:block/lever/click"
+    ]
+  }
+}
