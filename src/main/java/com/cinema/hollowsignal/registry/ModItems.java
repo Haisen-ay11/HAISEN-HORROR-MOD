@@ -35,7 +35,7 @@ public class ModItems {
 
     public static final Item WATCHER_SPAWN_EGG = Registry.register(
         Registries.ITEM, WATCHER_EGG_KEY,
-        new SpawnEggItem(ModEntities.THE_WATCHER, new Item.Settings().registryKey(WATCHER_EGG_KEY))
+        new SpawnEggItem(new Item.Settings().registryKey(WATCHER_EGG_KEY).spawnEgg(ModEntities.THE_WATCHER))
     );
 
     public static void register() {
