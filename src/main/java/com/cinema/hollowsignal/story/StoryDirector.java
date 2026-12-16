@@ -40,14 +40,14 @@ public class StoryDirector {
             }
             case 2 -> {
                 sendCinematicTitle(player, "CHAPTER II", "SOMETHING IN THE TREES", Formatting.DARK_RED);
-                player.getServerWorld().setTimeOfDay(18000);
+                player.getEntityWorld().setTimeOfDay(18000);
                 spawnWatcherBehindPlayer(player, 22.0, true);
                 player.sendMessage(Text.literal("[LOG 02] The treeline is moving. Do NOT break eye contact if you see it.").formatted(Formatting.RED), false);
             }
             case 3 -> {
                 sendCinematicTitle(player, "CHAPTER III", "LIGHTS OUT", Formatting.DARK_RED);
                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 240, 0, false, false));
-                player.getServerWorld().playSound(null, player.getBlockPos(), ModSounds.HEARTBEAT_RISER, SoundCategory.AMBIENT, 1.0f, 0.9f);
+                player.getEntityWorld().playSound(null, player.getBlockPos(), ModSounds.HEARTBEAT_RISER, SoundCategory.AMBIENT, 1.0f, 0.9f);
                 player.sendMessage(Text.literal("[LOG 03] Power grid offline. Acoustic sensors detect footsteps circling your position.").formatted(Formatting.RED), false);
             }
             case 4 -> {
@@ -59,7 +59,7 @@ public class StoryDirector {
             case 5 -> {
                 sendCinematicTitle(player, "EPILOGUE", "SIGNAL LOST", Formatting.BLACK);
                 player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 80, 0, false, false));
-                player.getServerWorld().playSound(null, player.getBlockPos(), ModSounds.JUMPSCARE_STINGER, SoundCategory.MASTER, 1.0f, 0.7f);
+                player.getEntityWorld().playSound(null, player.getBlockPos(), ModSounds.JUMPSCARE_STINGER, SoundCategory.MASTER, 1.0f, 0.7f);
                 ACTIVE_CHAPTER.remove(player.getUuid());
             }
         }
@@ -79,7 +79,7 @@ public class StoryDirector {
             int ticks = CHAPTER_TIMER.getOrDefault(id, 0) + 1;
             CHAPTER_TIMER.put(id, ticks);
 
-            ServerWorld world = player.getServerWorld();
+            ServerWorld world = player.getEntityWorld();
 
             if (ticks % 160 == 0) {
                 world.playSound(null, player.getBlockPos(), ModSounds.STATIC_WHISPER, SoundCategory.AMBIENT, 0.6f, 0.8f);
@@ -98,9 +98,9 @@ public class StoryDirector {
     }
 
     public static WatcherEntity spawnWatcherBehindPlayer(ServerPlayerEntity player, double distance, boolean holdPose) {
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = player.getEntityWorld();
         Vec3d look = player.getRotationVec(1.0f);
-        Vec3d spawnPos = player.getPos().subtract(look.x * distance, 0, look.z * distance);
+        Vec3d spawnPos = new Vec3d(player.getX() - look.x * distance, player.getY(), player.getZ() - look.z * distance);
         BlockPos topPos = world.getTopPosition(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, BlockPos.ofFloored(spawnPos));
 
         WatcherEntity watcher = new WatcherEntity(ModEntities.THE_WATCHER, world);
@@ -111,9 +111,9 @@ public class StoryDirector {
     }
 
     public static void triggerJumpscare(ServerPlayerEntity player) {
-        ServerWorld world = player.getServerWorld();
+        ServerWorld world = player.getEntityWorld();
         Vec3d look = player.getRotationVec(1.0f);
-        Vec3d front = player.getPos().add(look.x * 2.2, 0, look.z * 2.2);
+        Vec3d front = new Vec3d(player.getX() + look.x * 2.2, player.getY(), player.getZ() + look.z * 2.2);
 
         WatcherEntity scare = new WatcherEntity(ModEntities.THE_WATCHER, world);
         scare.refreshPositionAndAngles(front.x, player.getY(), front.z, player.getYaw() + 180f, 0f);
