@@ -28,30 +28,30 @@ public class WatcherEntityModel extends EntityModel<WatcherEntityRenderer.Watche
 
         ModelPartData body = root.addChild("body",
             ModelPartBuilder.create().uv(16, 16).cuboid(-4.0f, -18.0f, -2.0f, 8.0f, 18.0f, 4.0f),
-            ModelTransform.pivot(0.0f, 2.0f, 0.0f)
+            ModelTransform.of(0.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
 
         body.addChild("head",
             ModelPartBuilder.create().uv(0, 0).cuboid(-4.5f, -9.0f, -4.5f, 9.0f, 9.0f, 9.0f),
-            ModelTransform.pivot(0.0f, -18.0f, 0.0f)
+            ModelTransform.of(0.0f, -18.0f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
 
         body.addChild("left_arm",
             ModelPartBuilder.create().uv(40, 16).cuboid(-1.5f, -1.0f, -1.5f, 3.0f, 24.0f, 3.0f),
-            ModelTransform.pivot(5.5f, -16.5f, 0.0f)
+            ModelTransform.of(5.5f, -16.5f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
         body.addChild("right_arm",
             ModelPartBuilder.create().uv(40, 16).mirrored().cuboid(-1.5f, -1.0f, -1.5f, 3.0f, 24.0f, 3.0f),
-            ModelTransform.pivot(-5.5f, -16.5f, 0.0f)
+            ModelTransform.of(-5.5f, -16.5f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
 
         root.addChild("left_leg",
             ModelPartBuilder.create().uv(0, 16).cuboid(-1.5f, 0.0f, -1.5f, 3.0f, 22.0f, 3.0f),
-            ModelTransform.pivot(2.2f, 2.0f, 0.0f)
+            ModelTransform.of(2.2f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
         root.addChild("right_leg",
             ModelPartBuilder.create().uv(0, 16).mirrored().cuboid(-1.5f, 0.0f, -1.5f, 3.0f, 22.0f, 3.0f),
-            ModelTransform.pivot(-2.2f, 2.0f, 0.0f)
+            ModelTransform.of(-2.2f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f)
         );
 
         return TexturedModelData.of(modelData, 64, 64);
@@ -61,10 +61,10 @@ public class WatcherEntityModel extends EntityModel<WatcherEntityRenderer.Watche
     public void setAngles(WatcherEntityRenderer.WatcherRenderState state) {
         super.setAngles(state);
         float age = state.age;
-        float limbAngle = state.limbFrequency;
-        float limbDist = state.limbAmplitudeMultiplier;
+        float limbAngle = state.limbSwingAnimationProgress;
+        float limbDist = state.limbSwingAmplitude;
 
-        this.head.yaw = state.yawDegrees * MathHelper.RADIANS_PER_DEGREE;
+        this.head.yaw = state.relativeHeadYaw * MathHelper.RADIANS_PER_DEGREE;
         this.head.pitch = state.pitch * MathHelper.RADIANS_PER_DEGREE;
 
         float breathe = MathHelper.sin(age * 0.08f) * 0.04f;
