@@ -72,8 +72,8 @@ public class WatcherEntity extends HostileEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient) {
-            PlayerEntity nearest = this.getWorld().getClosestPlayer(this, 64.0);
+        if (!this.getEntityWorld().isClient()) {
+            PlayerEntity nearest = this.getEntityWorld().getClosestPlayer(this, 64.0);
             if (isCinematicHold()) {
                 this.getNavigation().stop();
                 if (nearest != null) {
@@ -94,7 +94,7 @@ public class WatcherEntity extends HostileEntity {
                     stareTicks++;
 
                     if (stareTicks == 15) {
-                        this.getWorld().playSound(null, this.getBlockPos(), ModSounds.STATIC_WHISPER, SoundCategory.HOSTILE, 1.0f, 0.85f);
+                        this.getEntityWorld().playSound(null, this.getBlockPos(), ModSounds.STATIC_WHISPER, SoundCategory.HOSTILE, 1.0f, 0.85f);
                         nearest.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 60, 0, false, false));
                     }
                     if (stareTicks > 70) {
@@ -126,7 +126,7 @@ public class WatcherEntity extends HostileEntity {
     }
 
     public void vanishInSmoke() {
-        if (this.getWorld() instanceof ServerWorld serverWorld) {
+        if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             serverWorld.spawnParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1.4, this.getZ(), 45, 0.4, 0.9, 0.4, 0.03);
             serverWorld.spawnParticles(ParticleTypes.SOUL, this.getX(), this.getY() + 1.4, this.getZ(), 20, 0.3, 0.8, 0.3, 0.04);
             serverWorld.playSound(null, this.getBlockPos(), ModSounds.JUMPSCARE_STINGER, SoundCategory.HOSTILE, 1.0f, 0.6f);
